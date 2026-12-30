@@ -17,3 +17,7 @@ Route::get('/auth/register', [RegisterController::class, 'index'])->name('regist
 Route::post('/auth/register', [RegisterController::class, 'store'])->name('register.store'); // * Concencion de 'name' que indica Laravel, 'controlador.metodo' en este caso, crear cuenta de usuario
 
 Route::get('/auth/login', [LoginController::class, 'index'])->name('login');
+
+Route::get('/email/verify/{id}/{hash}', function() { // * Closure method
+
+})->name('verification.verify');

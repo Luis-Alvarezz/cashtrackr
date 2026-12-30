@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SignupRequest;
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 
 class RegisterController extends Controller
@@ -25,6 +26,9 @@ class RegisterController extends Controller
         $data = $request->validated();
 
         // * Almacenar en la base de datos
-        User::create($data); // * Equivalente a tener en SQL -> INSERT INTO users data...
+        $user = User::create($data); // * Equivalente a tener en SQL -> INSERT INTO users data...
+
+        // * Llamando al EVENTO creado en el Modelo
+        event(new Registered($user)); // * Requerimos de instancia del USUARIO para que entre el Modelo (User.php) y ejecute el método sendEmailVerificationNotification()
     }
 }
